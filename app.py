@@ -11,6 +11,10 @@ if cors_origins:
 else:
     CORS(app)
 
+@app.route("/")
+def root():
+    return jsonify({"status": "ok"}), 200
+
 @app.route("/api/search")
 def search():
     q = request.args.get("q")

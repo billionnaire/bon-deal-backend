@@ -6,7 +6,14 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn -w 1 -b 0.0.0.0:$PORT app:app
     envVars:
-      - key: DATABASE_URL
-        value: sqlite:///prices.db
       - key: CORS_ORIGINS
         value: https://bon-deal.lovable.app
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bon-deal-db
+          property: connectionString
+
+databases:
+  - name: bon-deal-db
